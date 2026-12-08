@@ -23,7 +23,7 @@ const RAIL: Product[] = [
 type LookItem = { name: string; cat: string; price: number; kind: GarmentKind | 'sneaker'; color: string; img?: string }
 const LOOKS: { img: string; title: string; items: LookItem[] }[] = [
   {
-    img: '/looks/look1.png',
+    img: '/looks/look1.webp',
     title: 'Look 01 — Off Duty',
     items: [
       { name: 'Hoodie Black', cat: 'Top', price: 199, kind: 'hoodie', color: '#1b1b1b', img: 'hoodie0' },
@@ -32,7 +32,7 @@ const LOOKS: { img: string; title: string; items: LookItem[] }[] = [
     ],
   },
   {
-    img: '/looks/look2.png',
+    img: '/looks/look2.webp',
     title: 'Look 02 — Atelier',
     items: [
       { name: 'Brushed Crewneck', cat: 'Knit', price: 149, kind: 'crew', color: '#5a2a2a' },
@@ -41,7 +41,7 @@ const LOOKS: { img: string; title: string; items: LookItem[] }[] = [
     ],
   },
   {
-    img: '/looks/look3.png',
+    img: '/looks/look3.webp',
     title: 'Look 03 — Forest',
     items: [
       { name: 'Heavyweight Hoodie', cat: 'Top', price: 199, kind: 'hoodie', color: '#2f5d44', img: 'hoodie1' },
@@ -182,7 +182,7 @@ function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
         <div className="no-scrollbar overflow-x-auto overflow-y-hidden">
           <div className="relative w-max min-w-full px-[calc(var(--h)*0.3)] pb-24 [--h:clamp(240px,40vh,380px)]">
             {/* metal rail */}
-            <div className="absolute left-0 right-0 top-[6px] z-0 h-[5px] rounded-full bg-gradient-to-b from-[#dcdcda] via-[#9c9c9a] to-[#c6c6c4] shadow-[0_2px_3px_rgba(0,0,0,0.12)]" />
+            <div className="absolute left-0 right-0 top-[3px] z-0 h-[5px] rounded-full bg-gradient-to-b from-[#dcdcda] via-[#9c9c9a] to-[#c6c6c4] shadow-[0_2px_3px_rgba(0,0,0,0.12)]" />
             <div className="relative z-[1] flex justify-center" onMouseLeave={() => setHi(null)}>
               {RAIL.map((p, i) => {
                 const open = hi === i
@@ -414,7 +414,19 @@ function Lookbook({ onAdd }: { onAdd: (n: number, l: string) => void }) {
                 }}
                 aria-label={l.title}
               >
-                <img src={l.img} alt={l.title} className="h-full w-full object-contain mix-blend-multiply" draggable={false} />
+                <img
+                  src={l.img}
+                  alt={l.title}
+                  draggable={false}
+                  className="mx-auto h-full w-auto max-w-none"
+                  // Feather all four edges so the photo's studio backdrop dissolves into the page
+                  style={{
+                    maskImage: 'linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 86%, transparent)',
+                    maskComposite: 'intersect',
+                    WebkitMaskImage: 'linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 86%, transparent)',
+                    WebkitMaskComposite: 'source-in',
+                  }}
+                />
               </button>
             )
           })}
