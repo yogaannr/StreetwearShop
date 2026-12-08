@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Garment, { type GarmentKind } from './Garment'
 
 // `img` refers to /rail/{img}-side.webp (folded on rail) and /rail/{img}-front.webp (opened)
@@ -157,7 +157,14 @@ function Header({ cart }: { cart: number }) {
 }
 
 function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
-  const [hi, setHi] = useState<number | null>(null)
+  const [hi, setHiRaw] = useState<number | null>(null)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // Small hover intent delay so sweeping the cursor across the rail glides instead of twitching
+  const setHi = (v: number | null) => {
+    if (timer.current) clearTimeout(timer.current)
+    timer.current = setTimeout(() => setHiRaw(v), v === null ? 120 : 70)
+  }
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current) }, [])
   const hovered = hi === null ? null : RAIL[hi]
   return (
     <section id="rail" className="relative flex min-h-[calc(100vh-4rem)] flex-col overflow-hidden">
@@ -187,17 +194,17 @@ function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
                     onFocus={() => setHi(i)}
                     onBlur={() => setHi(null)}
                     onClick={() => onOpen(p)}
-                    className="hanger-item anim-rise relative shrink-0 cursor-pointer outline-none"
+                    className="hanger-item rail-enter relative shrink-0 cursor-pointer outline-none"
                     style={{
                       width: 'calc(var(--h) * 0.34)',
                       height: 'var(--h)',
                       zIndex: open ? 20 : 1,
-                      animationDelay: `${120 + i * 45}ms`,
+                      animationDelay: `${200 + i * 70}ms`,
                     }}
                     aria-label={`${p.name} ${p.tag} ${fmt(p.price)}`}
                   >
                     <div
-                      className="absolute inset-0 transition-transform duration-[650ms] ease-[cubic-bezier(0.22,0.8,0.2,1)]"
+                      className="absolute inset-0 transition-transform duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
                       style={{ transform: `translateX(calc(var(--h) * ${shift * 0.22}))` }}
                     >
                       <div className="hanger-sway relative h-full w-full">
@@ -206,19 +213,19 @@ function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
                           src={`/rail/${p.img}-side.webp`}
                           alt=""
                           draggable={false}
-                          className="absolute left-1/2 top-0 h-full max-w-none -translate-x-1/2 object-contain drop-shadow-[0_14px_14px_rgba(0,0,0,0.08)] transition-all duration-500 ease-out"
-                          style={{ width: `calc(var(--h) * ${p.sideRatio})`, opacity: open ? 0 : 1, transform: `translateX(-50%) scaleX(${open ? 1.6 : 1})`, transformOrigin: '50% 0' }}
+                          className="absolute left-1/2 top-0 h-full max-w-none -translate-x-1/2 object-contain drop-shadow-[0_14px_14px_rgba(0,0,0,0.08)] transition-[opacity,transform] duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+                          style={{ width: `calc(var(--h) * ${p.sideRatio})`, opacity: open ? 0 : 1, transform: `translateX(-50%) scaleX(${open ? 1.35 : 1})`, transformOrigin: '50% 0' }}
                         />
                         {/* opened / front view */}
                         <img
                           src={`/rail/${p.img}-front.webp`}
                           alt=""
                           draggable={false}
-                          className="absolute left-1/2 top-0 h-full max-w-none object-contain drop-shadow-[0_24px_22px_rgba(0,0,0,0.12)] transition-all duration-[600ms] ease-[cubic-bezier(0.22,0.8,0.2,1)]"
+                          className="absolute left-1/2 top-0 h-full max-w-none object-contain drop-shadow-[0_24px_22px_rgba(0,0,0,0.12)] transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
                           style={{
                             width: 'calc(var(--h) * 0.76)',
                             opacity: open ? 1 : 0,
-                            transform: `translateX(-50%) scaleX(${open ? 1 : 0.4}) scale(${open ? 1.03 : 1})`,
+                            transform: `translateX(-50%) scaleX(${open ? 1 : 0.45}) scale(${open ? 1.03 : 1})`,
                             transformOrigin: '50% 0',
                           }}
                         />

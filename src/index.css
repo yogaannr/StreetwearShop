@@ -31,7 +31,23 @@
   100% { transform: rotate(0deg); }
 }
 .hanger-sway { transform-origin: 50% 0; }
-.hanger-item:hover .hanger-sway { animation: sway 1.4s cubic-bezier(0.3, 0.7, 0.4, 1); }
+.hanger-item:hover .hanger-sway { animation: sway 1.8s cubic-bezier(0.25, 0.8, 0.35, 1); }
+
+/* Garments glide in along the rail from the right, then settle with a soft swing */
+@keyframes railEnter {
+  0% { opacity: 0; transform: translateX(110vw) rotate(-5deg); }
+  12% { opacity: 1; }
+  72% { transform: translateX(-6px) rotate(2.5deg); }
+  88% { transform: translateX(2px) rotate(-0.8deg); }
+  100% { opacity: 1; transform: none; }
+}
+.rail-enter {
+  transform-origin: 50% 0;
+  animation: railEnter 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-enter, .hanger-item:hover .hanger-sway { animation: none; }
+}
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
