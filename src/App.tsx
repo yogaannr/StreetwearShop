@@ -1,30 +1,34 @@
 import { useEffect, useState } from 'react'
 import Garment, { type GarmentKind } from './Garment'
 
-type Product = { id: string; name: string; price: number; kind: GarmentKind; color: string; tag: string; graphic?: boolean }
+// `img` refers to /rail/{img}-side.webp (folded on rail) and /rail/{img}-front.webp (opened)
+type Product = { id: string; name: string; price: number; img: string; tag: string; sideRatio: number }
 
 const RAIL: Product[] = [
-  { id: 'p1', name: 'Heavyweight Hoodie', price: 199, kind: 'hoodie', color: '#2f5d44', tag: 'Forest' },
-  { id: 'p2', name: 'Boxy Tee', price: 68, kind: 'tee', color: '#3a3a3a', tag: 'Charcoal' },
-  { id: 'p3', name: 'Heavyweight Graphic Hoodie', price: 199, kind: 'hoodie', color: '#c4c4c2', tag: 'Heather', graphic: true },
-  { id: 'p4', name: 'Studio Zip Jacket', price: 240, kind: 'zip', color: '#1f2a44', tag: 'Navy' },
-  { id: 'p5', name: 'Loopback Hoodie', price: 179, kind: 'hoodie', color: '#a9aaa8', tag: 'Ash' },
-  { id: 'p6', name: 'Brushed Crewneck', price: 149, kind: 'crew', color: '#e4d6bb', tag: 'Cream' },
-  { id: 'p7', name: 'Tailored Pleat Trouser', price: 210, kind: 'trouser', color: '#8a7a62', tag: 'Earth' },
-  { id: 'p8', name: 'Coach Jacket', price: 260, kind: 'jacket', color: '#26314d', tag: 'Navy' },
-  { id: 'p9', name: 'Forest Zip Hoodie', price: 189, kind: 'zip', color: '#356a4c', tag: 'Forest' },
-  { id: 'p10', name: 'Oversized Tee', price: 72, kind: 'tee', color: '#ecebe7', tag: 'Bone' },
+  { id: 'p1', name: 'Heavyweight Hoodie', price: 199, img: 'hoodie0', tag: 'Black', sideRatio: 0.31 },
+  { id: 'p2', name: 'Buffalo Check Flannel', price: 128, img: 'flannel0', tag: 'Red', sideRatio: 0.36 },
+  { id: 'p3', name: 'Boxy Tee', price: 68, img: 'tee2', tag: 'Cream', sideRatio: 0.32 },
+  { id: 'p4', name: 'Heavyweight Hoodie', price: 199, img: 'hoodie1', tag: 'Forest', sideRatio: 0.31 },
+  { id: 'p5', name: 'Overshirt Flannel', price: 128, img: 'flannel1', tag: 'Cobalt', sideRatio: 0.35 },
+  { id: 'p6', name: 'Boxy Tee', price: 68, img: 'tee0', tag: 'Black', sideRatio: 0.32 },
+  { id: 'p7', name: 'Loopback Hoodie', price: 179, img: 'grey0', tag: 'Heather', sideRatio: 0.3 },
+  { id: 'p8', name: 'Boxy Tee', price: 68, img: 'tee3', tag: 'Navy', sideRatio: 0.32 },
+  { id: 'p9', name: 'Field Flannel', price: 128, img: 'flannel2', tag: 'Olive', sideRatio: 0.36 },
+  { id: 'p10', name: 'Heavyweight Hoodie', price: 199, img: 'hoodie2', tag: 'Bone', sideRatio: 0.31 },
+  { id: 'p11', name: 'Boxy Tee', price: 68, img: 'tee1', tag: 'Forest', sideRatio: 0.32 },
+  { id: 'p12', name: 'Workwear Flannel', price: 128, img: 'flannel3', tag: 'Earth', sideRatio: 0.35 },
+  { id: 'p13', name: 'Heavyweight Hoodie', price: 199, img: 'hoodie3', tag: 'Navy', sideRatio: 0.31 },
 ]
 
-type LookItem = { name: string; cat: string; price: number; kind: GarmentKind | 'sneaker'; color: string }
+type LookItem = { name: string; cat: string; price: number; kind: GarmentKind | 'sneaker'; color: string; img?: string }
 const LOOKS: { img: string; title: string; items: LookItem[] }[] = [
   {
     img: '/looks/look1.png',
     title: 'Look 01 — Off Duty',
     items: [
-      { name: 'Hoodie Black', cat: 'Top', price: 199, kind: 'hoodie', color: '#1b1b1b' },
+      { name: 'Hoodie Black', cat: 'Top', price: 199, kind: 'hoodie', color: '#1b1b1b', img: 'hoodie0' },
       { name: 'Court Low Retro', cat: 'Sneakers', price: 149, kind: 'sneaker', color: '#eeeeec' },
-      { name: 'Boxy Tee Black', cat: 'Tee', price: 68, kind: 'tee', color: '#222222' },
+      { name: 'Boxy Tee Black', cat: 'Tee', price: 68, kind: 'tee', color: '#222222', img: 'tee0' },
     ],
   },
   {
@@ -40,7 +44,7 @@ const LOOKS: { img: string; title: string; items: LookItem[] }[] = [
     img: '/looks/look3.png',
     title: 'Look 03 — Forest',
     items: [
-      { name: 'Heavyweight Hoodie', cat: 'Top', price: 199, kind: 'hoodie', color: '#2f5d44' },
+      { name: 'Heavyweight Hoodie', cat: 'Top', price: 199, kind: 'hoodie', color: '#2f5d44', img: 'hoodie1' },
       { name: 'Wide Trouser Cream', cat: 'Bottom', price: 180, kind: 'trouser', color: '#e4dcc8' },
       { name: 'Court Low Retro', cat: 'Sneakers', price: 149, kind: 'sneaker', color: '#eeeeec' },
     ],
@@ -62,7 +66,13 @@ function Sneaker({ color, className }: { color: string; className?: string }) {
 function Thumb({ item }: { item: LookItem }) {
   return (
     <div className="grid size-16 shrink-0 place-items-center rounded-md bg-[#F5F5F3]">
-      {item.kind === 'sneaker' ? <Sneaker color={item.color} className="w-12" /> : <Garment kind={item.kind} color={item.color} className="h-14" />}
+      {item.img ? (
+        <img src={`/rail/${item.img}-front.webp`} alt="" className="h-14 object-contain" />
+      ) : item.kind === 'sneaker' ? (
+        <Sneaker color={item.color} className="w-12" />
+      ) : (
+        <Garment kind={item.kind} color={item.color} className="h-14" />
+      )}
     </div>
   )
 }
@@ -80,7 +90,6 @@ export default function App() {
   const [cart, setCart] = useState(0)
   const [toast, setToast] = useState<string | null>(null)
   const [active, setActive] = useState<Product | null>(null)
-  const [hovered, setHovered] = useState<Product | null>(null)
 
   const add = (n: number, label: string) => {
     setCart((c) => c + n)
@@ -95,7 +104,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F5F5F3] font-sans text-[#111111]">
       <Header cart={cart} />
-      <RailHero onOpen={setActive} hovered={hovered} setHovered={setHovered} />
+      <RailHero onOpen={setActive} />
       <Lookbook onAdd={add} />
       <footer className="flex flex-col items-center justify-between gap-3 border-t border-[#E2E2E0] px-6 py-10 text-[#767676] md:flex-row md:px-10">
         <span className="micro">No Season Studio — Premium Streetwear</span>
@@ -147,7 +156,9 @@ function Header({ cart }: { cart: number }) {
   )
 }
 
-function RailHero({ onOpen, hovered, setHovered }: { onOpen: (p: Product) => void; hovered: Product | null; setHovered: (p: Product | null) => void }) {
+function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
+  const [hi, setHi] = useState<number | null>(null)
+  const hovered = hi === null ? null : RAIL[hi]
   return (
     <section id="rail" className="relative flex min-h-[calc(100vh-4rem)] flex-col overflow-hidden">
       <div className="anim-rise flex items-center justify-center gap-3 pt-12 md:pt-16">
@@ -158,37 +169,70 @@ function RailHero({ onOpen, hovered, setHovered }: { onOpen: (p: Product) => voi
       <h1 className="anim-rise mx-auto mt-5 max-w-xl px-6 text-center text-3xl font-light tracking-tight md:text-5xl" style={{ animationDelay: '80ms' }}>
         The Garment Rail
       </h1>
-      <p className="mx-auto mt-3 max-w-sm px-6 text-center text-[13px] text-[#767676]">Hover to browse. Select a piece to view details.</p>
+      <p className="mx-auto mt-3 max-w-sm px-6 text-center text-[13px] text-[#767676]">Hover a piece to open it. Select to view details.</p>
 
-      <div className="relative mt-12 flex-1 md:mt-16">
-        <div className="no-scrollbar overflow-x-auto">
-          <div className="relative min-w-[1100px] px-6 md:px-10">
-            {/* rail */}
-            <div className="absolute left-0 right-0 top-0 h-[5px] rounded-full bg-gradient-to-b from-[#d6d6d4] via-[#9c9c9a] to-[#c8c8c6] shadow-[0_2px_3px_rgba(0,0,0,0.12)]" />
-            <div className="flex justify-between pt-0.5">
-              {RAIL.map((p, i) => (
-                <button
-                  key={p.id}
-                  onMouseEnter={() => setHovered(p)}
-                  onMouseLeave={() => setHovered(null)}
-                  onFocus={() => setHovered(p)}
-                  onClick={() => onOpen(p)}
-                  className="hanger-item anim-rise group relative w-[9.2%] cursor-pointer outline-none"
-                  style={{ animationDelay: `${120 + i * 50}ms` }}
-                  aria-label={`${p.name} ${fmt(p.price)}`}
-                >
-                  <div className="hanger-sway transition-transform duration-500 ease-out group-hover:scale-[1.06]">
-                    <Garment kind={p.kind} color={p.color} graphic={p.graphic} className="w-full drop-shadow-[0_14px_14px_rgba(0,0,0,0.10)]" />
-                    <span className="absolute left-[56%] top-[13%] rounded-sm border border-[#E2E2E0] bg-white px-1 py-px text-[7px] text-[#767676] shadow-sm">{fmt(p.price)}</span>
-                  </div>
-                </button>
-              ))}
+      <div className="relative mt-10 flex-1 md:mt-14">
+        <div className="no-scrollbar overflow-x-auto overflow-y-hidden">
+          <div className="relative w-max min-w-full px-[calc(var(--h)*0.3)] pb-24 [--h:clamp(240px,40vh,380px)]">
+            {/* metal rail */}
+            <div className="absolute left-0 right-0 top-[6px] z-0 h-[5px] rounded-full bg-gradient-to-b from-[#dcdcda] via-[#9c9c9a] to-[#c6c6c4] shadow-[0_2px_3px_rgba(0,0,0,0.12)]" />
+            <div className="relative z-[1] flex justify-center" onMouseLeave={() => setHi(null)}>
+              {RAIL.map((p, i) => {
+                const open = hi === i
+                const shift = hi === null || open ? 0 : i < hi ? -1 : 1
+                return (
+                  <button
+                    key={p.id}
+                    onMouseEnter={() => setHi(i)}
+                    onFocus={() => setHi(i)}
+                    onBlur={() => setHi(null)}
+                    onClick={() => onOpen(p)}
+                    className="hanger-item anim-rise relative shrink-0 cursor-pointer outline-none"
+                    style={{
+                      width: 'calc(var(--h) * 0.34)',
+                      height: 'var(--h)',
+                      zIndex: open ? 20 : 1,
+                      animationDelay: `${120 + i * 45}ms`,
+                    }}
+                    aria-label={`${p.name} ${p.tag} ${fmt(p.price)}`}
+                  >
+                    <div
+                      className="absolute inset-0 transition-transform duration-[650ms] ease-[cubic-bezier(0.22,0.8,0.2,1)]"
+                      style={{ transform: `translateX(calc(var(--h) * ${shift * 0.22}))` }}
+                    >
+                      <div className="hanger-sway relative h-full w-full">
+                        {/* folded / side view */}
+                        <img
+                          src={`/rail/${p.img}-side.webp`}
+                          alt=""
+                          draggable={false}
+                          className="absolute left-1/2 top-0 h-full max-w-none -translate-x-1/2 object-contain drop-shadow-[0_14px_14px_rgba(0,0,0,0.08)] transition-all duration-500 ease-out"
+                          style={{ width: `calc(var(--h) * ${p.sideRatio})`, opacity: open ? 0 : 1, transform: `translateX(-50%) scaleX(${open ? 1.6 : 1})`, transformOrigin: '50% 0' }}
+                        />
+                        {/* opened / front view */}
+                        <img
+                          src={`/rail/${p.img}-front.webp`}
+                          alt=""
+                          draggable={false}
+                          className="absolute left-1/2 top-0 h-full max-w-none object-contain drop-shadow-[0_24px_22px_rgba(0,0,0,0.12)] transition-all duration-[600ms] ease-[cubic-bezier(0.22,0.8,0.2,1)]"
+                          style={{
+                            width: 'calc(var(--h) * 0.76)',
+                            opacity: open ? 1 : 0,
+                            transform: `translateX(-50%) scaleX(${open ? 1 : 0.4}) scale(${open ? 1.03 : 1})`,
+                            transformOrigin: '50% 0',
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </button>
+                )
+              })}
             </div>
           </div>
         </div>
 
         <div className="pointer-events-none absolute bottom-8 left-6 md:left-10">
-          <div className={`transition-all duration-400 ${hovered ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}>
+          <div className={`transition-all duration-500 ${hovered ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}>
             <div className="micro text-[#767676]">{hovered?.tag ?? ''}</div>
             <div className="mt-1 text-[13px]">
               {hovered?.name} <span className="text-[#767676]">— {hovered ? fmt(hovered.price) : ''}</span>
@@ -196,7 +240,7 @@ function RailHero({ onOpen, hovered, setHovered }: { onOpen: (p: Product) => voi
           </div>
         </div>
         <div className="absolute bottom-8 right-6 hidden text-right md:right-10 md:block">
-          <div className="micro text-[#767676]">10 Pieces · FW25</div>
+          <div className="micro text-[#767676]">{RAIL.length} Pieces · FW25</div>
         </div>
       </div>
     </section>
@@ -204,7 +248,7 @@ function RailHero({ onOpen, hovered, setHovered }: { onOpen: (p: Product) => voi
 }
 
 function QuickView({ product, onClose, onAdd }: { product: Product; onClose: () => void; onAdd: (n: number, l: string) => void }) {
-  const [view, setView] = useState<'front' | 'back'>('front')
+  const [view, setView] = useState<'front' | 'side'>('front')
   const [size, setSize] = useState('L')
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -223,17 +267,20 @@ function QuickView({ product, onClose, onAdd }: { product: Product; onClose: () 
         </button>
         <div className="relative flex min-h-[55vh] items-start justify-center overflow-hidden">
           <div className="absolute left-1/2 top-0 h-10 w-px bg-[#9c9c9a]" />
-          <div key={view} className="anim-fade mt-10 w-[min(70%,440px)]">
-            <Garment kind={product.kind} color={product.color} graphic={product.graphic} back={view === 'back'} className="w-full drop-shadow-[0_30px_30px_rgba(0,0,0,0.12)]" />
-          </div>
-          <div className="absolute bottom-6 left-6 micro text-[#767676]">{view} view</div>
+          <img
+            key={view}
+            src={`/rail/${product.img}-${view}.webp`}
+            alt={`${product.name} ${view} view`}
+            className="anim-fade mt-10 h-[min(78vh,640px)] w-auto max-w-[85%] object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.12)]"
+          />
+          <div className="micro absolute bottom-6 left-6 text-[#767676]">{view} view</div>
         </div>
         <div className="flex flex-col justify-center border-t border-[#E2E2E0] bg-white px-8 py-12 md:border-l md:border-t-0 md:px-14">
           <div className="micro text-[#767676]">FW25 · {product.tag}</div>
           <h2 className="mt-3 text-2xl font-light tracking-tight">{product.name}</h2>
           <div className="mt-1 text-[14px] text-[#767676]">{fmt(product.price)}</div>
           <div className="mt-8 flex gap-5 border-b border-[#E2E2E0]">
-            {(['front', 'back'] as const).map((v) => (
+            {(['front', 'side'] as const).map((v) => (
               <button key={v} onClick={() => setView(v)} className={`relative pb-2 text-[12px] capitalize transition-colors ${view === v ? 'text-[#111111]' : 'text-[#767676] hover:text-[#111111]'}`}>
                 {v}
                 <span className={`absolute -bottom-px left-0 h-px bg-[#111111] transition-all duration-300 ${view === v ? 'w-full' : 'w-0'}`} />
