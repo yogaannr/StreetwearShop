@@ -156,6 +156,9 @@ function Header({ cart }: { cart: number }) {
   )
 }
 
+const TURN_OUT = 380
+const TURN_IN = 620
+
 function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
   const [hi, setHiRaw] = useState<number | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -207,42 +210,46 @@ function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
                       className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
                       style={{ transform: `translateX(calc(var(--h) * ${shift * 0.22}))` }}
                     >
-                      <div className="hanger-sway relative h-full w-full" style={{ perspective: '1400px' }}>
+                      <div className="hanger-sway relative h-full w-full">
                         {/*
-                          The side and front photos are two perpendicular planes of one 3D object.
-                          Turning the object on the hook axis rotates the garment continuously
-                          from side view (-90deg) to front view (0deg) instead of crossfading.
+                          Two-phase turn on the hook axis so only one photo is ever visible:
+                          the current view rotates until edge-on (90deg), then the other view
+                          rotates in from edge-on. Reads as one continuous rotation.
                         */}
                         <div
-                          className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                          style={{
-                            transformStyle: 'preserve-3d',
-                            transformOrigin: '50% 0',
-                            transform: `rotateY(${open ? 0 : -90}deg) scale(${open ? 1.03 : 1})`,
-                          }}
+                          className="absolute inset-0 transition-transform duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                          style={{ transformOrigin: '50% 0', transform: `scale(${open ? 1.03 : 1})` }}
                         >
                           <img
                             src={`/rail/${p.img}-side.webp`}
                             alt=""
                             draggable={false}
-                            className="absolute left-1/2 top-0 h-full max-w-none object-contain transition-[filter] duration-[1200ms] ease-out"
+                            className="absolute left-1/2 top-0 h-full max-w-none object-contain will-change-transform"
                             style={{
                               width: `calc(var(--h) * ${p.sideRatio})`,
-                              transform: 'translateX(-50%) rotateY(90deg)',
-                              backfaceVisibility: 'hidden',
-                              filter: `brightness(${open ? 0.75 : 1}) drop-shadow(0 14px 14px rgba(0,0,0,0.08))`,
+                              transformOrigin: '50% 0',
+                              transform: `translateX(-50%) perspective(900px) rotateY(${open ? 88 : 0}deg)`,
+                              opacity: open ? 0 : 1,
+                              filter: `brightness(${open ? 0.7 : 1}) drop-shadow(0 14px 14px rgba(0,0,0,0.08))`,
+                              transition: open
+                                ? `transform ${TURN_OUT}ms cubic-bezier(0.5,0,0.75,0), filter ${TURN_OUT}ms ease-in, opacity 1ms linear ${TURN_OUT}ms`
+                                : `transform ${TURN_IN}ms cubic-bezier(0.22,1,0.36,1) ${TURN_OUT}ms, filter ${TURN_IN}ms ease-out ${TURN_OUT}ms, opacity 1ms linear ${TURN_OUT}ms`,
                             }}
                           />
                           <img
                             src={`/rail/${p.img}-front.webp`}
                             alt=""
                             draggable={false}
-                            className="absolute left-1/2 top-0 h-full max-w-none object-contain transition-[filter] duration-[1200ms] ease-out"
+                            className="absolute left-1/2 top-0 h-full max-w-none object-contain will-change-transform"
                             style={{
                               width: 'calc(var(--h) * 0.76)',
-                              transform: 'translateX(-50%)',
-                              backfaceVisibility: 'hidden',
-                              filter: `brightness(${open ? 1 : 0.75}) drop-shadow(0 24px 22px rgba(0,0,0,0.12))`,
+                              transformOrigin: '50% 0',
+                              transform: `translateX(-50%) perspective(900px) rotateY(${open ? 0 : -88}deg)`,
+                              opacity: open ? 1 : 0,
+                              filter: `brightness(${open ? 1 : 0.7}) drop-shadow(0 24px 22px rgba(0,0,0,0.12))`,
+                              transition: open
+                                ? `transform ${TURN_IN}ms cubic-bezier(0.22,1,0.36,1) ${TURN_OUT}ms, filter ${TURN_IN}ms ease-out ${TURN_OUT}ms, opacity 1ms linear ${TURN_OUT}ms`
+                                : `transform ${TURN_OUT}ms cubic-bezier(0.5,0,0.75,0), filter ${TURN_OUT}ms ease-in, opacity 1ms linear ${TURN_OUT}ms`,
                             }}
                           />
                         </div>
