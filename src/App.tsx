@@ -204,31 +204,48 @@ function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
                     aria-label={`${p.name} ${p.tag} ${fmt(p.price)}`}
                   >
                     <div
-                      className="absolute inset-0 transition-transform duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+                      className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
                       style={{ transform: `translateX(calc(var(--h) * ${shift * 0.22}))` }}
                     >
-                      <div className="hanger-sway relative h-full w-full">
-                        {/* folded / side view */}
-                        <img
-                          src={`/rail/${p.img}-side.webp`}
-                          alt=""
-                          draggable={false}
-                          className="absolute left-1/2 top-0 h-full max-w-none -translate-x-1/2 object-contain drop-shadow-[0_14px_14px_rgba(0,0,0,0.08)] transition-[opacity,transform] duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
-                          style={{ width: `calc(var(--h) * ${p.sideRatio})`, opacity: open ? 0 : 1, transform: `translateX(-50%) scaleX(${open ? 1.35 : 1})`, transformOrigin: '50% 0' }}
-                        />
-                        {/* opened / front view */}
-                        <img
-                          src={`/rail/${p.img}-front.webp`}
-                          alt=""
-                          draggable={false}
-                          className="absolute left-1/2 top-0 h-full max-w-none object-contain drop-shadow-[0_24px_22px_rgba(0,0,0,0.12)] transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+                      <div className="hanger-sway relative h-full w-full" style={{ perspective: '1400px' }}>
+                        {/*
+                          The side and front photos are two perpendicular planes of one 3D object.
+                          Turning the object on the hook axis rotates the garment continuously
+                          from side view (-90deg) to front view (0deg) instead of crossfading.
+                        */}
+                        <div
+                          className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
                           style={{
-                            width: 'calc(var(--h) * 0.76)',
-                            opacity: open ? 1 : 0,
-                            transform: `translateX(-50%) scaleX(${open ? 1 : 0.45}) scale(${open ? 1.03 : 1})`,
+                            transformStyle: 'preserve-3d',
                             transformOrigin: '50% 0',
+                            transform: `rotateY(${open ? 0 : -90}deg) scale(${open ? 1.03 : 1})`,
                           }}
-                        />
+                        >
+                          <img
+                            src={`/rail/${p.img}-side.webp`}
+                            alt=""
+                            draggable={false}
+                            className="absolute left-1/2 top-0 h-full max-w-none object-contain transition-[filter] duration-[1200ms] ease-out"
+                            style={{
+                              width: `calc(var(--h) * ${p.sideRatio})`,
+                              transform: 'translateX(-50%) rotateY(90deg)',
+                              backfaceVisibility: 'hidden',
+                              filter: `brightness(${open ? 0.75 : 1}) drop-shadow(0 14px 14px rgba(0,0,0,0.08))`,
+                            }}
+                          />
+                          <img
+                            src={`/rail/${p.img}-front.webp`}
+                            alt=""
+                            draggable={false}
+                            className="absolute left-1/2 top-0 h-full max-w-none object-contain transition-[filter] duration-[1200ms] ease-out"
+                            style={{
+                              width: 'calc(var(--h) * 0.76)',
+                              transform: 'translateX(-50%)',
+                              backfaceVisibility: 'hidden',
+                              filter: `brightness(${open ? 1 : 0.75}) drop-shadow(0 24px 22px rgba(0,0,0,0.12))`,
+                            }}
+                          />
+                        </div>
                       </div>
                     </div>
                   </button>
