@@ -228,7 +228,7 @@ function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
                             style={{
                               width: `calc(var(--h) * ${p.sideRatio})`,
                               transformOrigin: '50% 0',
-                              transform: `translateX(-50%) perspective(900px) rotateY(${open ? 88 : 0}deg)`,
+                              transform: `translateX(-50%) perspective(900px) rotateY(${open ? -88 : 0}deg)`,
                               opacity: open ? 0 : 1,
                               filter: `brightness(${open ? 0.7 : 1}) drop-shadow(0 14px 14px rgba(0,0,0,0.08))`,
                               transition: open
@@ -244,7 +244,7 @@ function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
                             style={{
                               width: 'calc(var(--h) * 0.76)',
                               transformOrigin: '50% 0',
-                              transform: `translateX(-50%) perspective(900px) rotateY(${open ? 0 : -88}deg)`,
+                              transform: `translateX(-50%) perspective(900px) rotateY(${open ? 0 : 88}deg)`,
                               opacity: open ? 1 : 0,
                               filter: `brightness(${open ? 1 : 0.7}) drop-shadow(0 24px 22px rgba(0,0,0,0.12))`,
                               transition: open
