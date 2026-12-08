@@ -183,7 +183,7 @@ function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
 
       <div className="relative mt-10 flex-1 md:mt-14">
         <div className="no-scrollbar overflow-x-auto overflow-y-hidden">
-          <div className="relative w-max min-w-full px-[calc(var(--h)*0.3)] pb-24 [--h:clamp(240px,40vh,380px)]">
+          <div className="relative w-max min-w-full px-[calc(var(--h)*0.5)] pb-24 [--h:clamp(240px,40vh,380px)]">
             {/* metal rail */}
             <div className="absolute left-0 right-0 top-[3px] z-0 h-[5px] rounded-full bg-gradient-to-b from-[#dcdcda] via-[#9c9c9a] to-[#c6c6c4] shadow-[0_2px_3px_rgba(0,0,0,0.12)]" />
             <div className="relative z-[1] flex justify-center" onMouseLeave={() => setHi(null)}>
@@ -199,7 +199,7 @@ function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
                     onClick={() => onOpen(p)}
                     className="hanger-item rail-enter relative shrink-0 cursor-pointer outline-none"
                     style={{
-                      width: 'calc(var(--h) * 0.34)',
+                      width: 'calc(var(--h) * 0.19)',
                       height: 'var(--h)',
                       zIndex: open ? 20 : 1,
                       animationDelay: `${200 + i * 70}ms`,
@@ -208,7 +208,7 @@ function RailHero({ onOpen }: { onOpen: (p: Product) => void }) {
                   >
                     <div
                       className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
-                      style={{ transform: `translateX(calc(var(--h) * ${shift * 0.22}))` }}
+                      style={{ transform: `translateX(calc(var(--h) * ${shift * 0.3}))` }}
                     >
                       <div className="hanger-sway relative h-full w-full">
                         {/*
