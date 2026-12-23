@@ -19,8 +19,7 @@ export function Logo() {
 const NAV: [string, string][] = [
   ['Beranda', '/'],
   ['Katalog', '/katalog'],
-  ['Garment Rail', '/?s=rail'],
-  ['Lookbook', '/?s=look'],
+  ['Blog', '/blog'],
   ['Tentang Kami', '/tentang'],
 ]
 
@@ -94,7 +93,7 @@ export function Header() {
 const COLS: [string, [string, string][]][] = [
   ['Belanja', [['Beranda', '/'], ['Katalog', '/katalog'], ['Kaos', '/katalog?kategori=kaos'], ['Kemeja', '/katalog?kategori=kemeja'], ['Polo', '/katalog?kategori=polo'], ['Hoodie / Sweater', '/katalog?kategori=hoodie']]],
   ['Akun', [['Masuk', '/masuk'], ['Daftar akun', '/daftar'], ['Keranjang', '/keranjang'], ['Riwayat pesanan', '/pesanan'], ['Akun saya', '/akun']]],
-  ['Toko', [['Tentang kami', '/tentang'], ['Sitemap', '/sitemap'], ['Panel admin', '/admin']]],
+  ['Toko', [['Tentang kami', '/tentang'], ['Blog', '/blog'], ['Sitemap', '/sitemap'], ['Panel admin', '/admin']]],
 ]
 
 export function Footer() {

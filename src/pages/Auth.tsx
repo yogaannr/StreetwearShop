@@ -26,6 +26,26 @@ const Visual = ({ text }: { text: string }) => (
   </div>
 )
 
+// Lets visitors switch between the buyer and admin login screens.
+function RoleSwitch({ active }: { active: 'buyer' | 'admin' }) {
+  const items: [string, string, 'buyer' | 'admin'][] = [['Pembeli', '/masuk', 'buyer'], ['Admin', '/admin/masuk', 'admin']]
+  return (
+    <div role="tablist" aria-label="Jenis akun" className="mb-8 inline-flex rounded-full border border-[#E2E2E0] bg-white p-1">
+      {items.map(([label, to, key]) => (
+        <Link
+          key={key}
+          to={to}
+          role="tab"
+          aria-selected={active === key}
+          className={`rounded-full px-5 py-1.5 text-[12px] transition-colors ${active === key ? 'bg-[#111111] text-white' : 'text-[#767676] hover:text-[#111111]'}`}
+        >
+          {label}
+        </Link>
+      ))}
+    </div>
+  )
+}
+
 export function Login() {
   const store = useStore()
   const route = useRoute()
@@ -42,6 +62,7 @@ export function Login() {
   }
   return (
     <Shell label="Login pembeli" title="Masuk ke akun" aside={<Visual text="Masuk untuk menambah produk ke keranjang, checkout, dan melacak pesananmu." />}>
+      <RoleSwitch active="buyer" />
       {route.query.get('next') && <div className="mb-6 rounded-xl bg-white px-4 py-3 text-[12px] text-[#555]">Setelah masuk, kamu akan dikembalikan ke halaman sebelumnya.</div>}
       <form onSubmit={submit} className="space-y-4">
         <Field label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nama@email.com" />
@@ -54,6 +75,9 @@ export function Login() {
       </button>
       <p className="mt-8 text-[13px] text-[#767676]">
         Belum punya akun? <Link to={`/daftar${route.query.get('next') ? `?next=${encodeURIComponent(next)}` : ''}`} className="text-[#111111] underline underline-offset-4">Daftar akun</Link>
+      </p>
+      <p className="mt-2 text-[13px] text-[#767676]">
+        Pemilik toko? <Link to="/admin/masuk" className="text-[#111111] underline underline-offset-4">Login admin</Link>
       </p>
     </Shell>
   )
@@ -112,7 +136,8 @@ export function AdminLogin() {
     <div className="grid min-h-screen place-items-center bg-[#F5F5F3] px-5 font-sans text-[#111111]">
       <div className="anim-rise w-full max-w-sm">
         <Logo />
-        <div className="micro mt-10 text-[#767676]">Panel admin · Pemilik UMKM</div>
+        <div className="mt-10"><RoleSwitch active="admin" /></div>
+        <div className="micro -mt-2 text-[#767676]">Panel admin · Pemilik UMKM</div>
         <h1 className="mt-2 text-3xl font-light tracking-tight">Login admin</h1>
         <form onSubmit={submit} className="mt-8 space-y-4">
           <Field label="Username" required value={u} onChange={(e) => setU(e.target.value)} autoComplete="username" />

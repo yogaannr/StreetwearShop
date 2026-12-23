@@ -61,6 +61,7 @@ const AREAS: { title: string; tag: string; note: string; pages: Node[] }[] = [
     title: 'Area publik', tag: 'Tanpa login', note: 'Katalog dapat dilihat tanpa akun. Tombol keranjang / beli sekarang mengarahkan ke login atau daftar.',
     pages: [
       { label: 'Beranda', to: '/', children: ['Garment rail interaktif', 'Produk terbaru', 'Lookbook', 'Produk unggulan'] },
+      { label: 'Blog', to: '/blog', children: ['Daftar artikel', 'Filter kategori', 'Detail artikel + produk terkait'] },
       { label: 'Katalog produk', to: '/katalog', children: ['Kaos', 'Kemeja', 'Polo', 'Hoodie / sweater', 'Filter ukuran & harga'] },
       { label: 'Detail produk', to: '/produk/P01', children: ['Foto, bahan, ukuran', 'Harga & label stok', 'Ulasan & rating', 'Keranjang / beli sekarang'] },
       { label: 'Tentang kami', to: '/tentang', children: ['Profil toko', 'Tautan WhatsApp / IG'] },

@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Shop premium streetwear through an interactive garment rack and editorial lookbook, with quick product views and easy outfit bundle shopping.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

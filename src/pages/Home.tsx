@@ -12,7 +12,7 @@ export default function Home() {
   const route = useRoute()
   const section = route.query.get('s')
 
-  // Header links like "Garment Rail" / "Lookbook" land here with ?s=… and scroll to that section.
+  // Links with ?s=… land here with ?s=… and scroll to that section.
   useEffect(() => {
     if (!section) return
     const t = setTimeout(() => document.querySelector(`[data-section="${section}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)

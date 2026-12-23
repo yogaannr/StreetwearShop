@@ -143,6 +143,59 @@ export const LOOKS = [
   { img: '/looks/look3.webp', title: 'Look 03 — Forest', items: ['P04', 'P03', 'P09'] },
 ]
 
+export type Post = { slug: string; title: string; excerpt: string; category: string; date: string; read: number; cover: string; body: string[]; products: string[] }
+
+// Editorial blog posts (static content for the frontend prototype)
+export const POSTS: Post[] = [
+  {
+    slug: 'cara-merawat-hoodie-heavyweight',
+    title: 'Cara merawat hoodie heavyweight agar awet bertahun-tahun',
+    excerpt: 'Fleece tebal butuh perlakuan yang tepat. Lima kebiasaan kecil yang menjaga bentuk, warna, dan kelembutannya.',
+    category: 'Perawatan',
+    date: '2026-04-18',
+    read: 4,
+    cover: '/looks/look1.webp',
+    body: [
+      'Hoodie heavyweight kami dibuat dari fleece 330 gsm. Bahan setebal ini terasa kokoh, tetapi tetap bisa kehilangan bentuk bila dicuci dan dijemur dengan cara yang salah.',
+      'Balik hoodie sebelum dicuci dan gunakan air dingin. Air panas membuat serat kapas menyusut dan sablon cepat retak. Pilih deterjen cair tanpa pemutih agar warna tetap pekat.',
+      'Hindari mesin pengering. Jemur mendatar atau gantung di bagian badan, bukan di tudung, agar bahu tidak melar. Simpan dengan dilipat, bukan digantung, supaya beratnya tidak menarik kain ke bawah.',
+      'Dengan perawatan sederhana ini, hoodie justru makin lembut setiap kali dipakai, dan siluetnya tetap rapi seperti saat pertama dibeli.',
+    ],
+    products: ['P01', 'P13'],
+  },
+  {
+    slug: 'satu-flanel-tiga-gaya',
+    title: 'Satu kemeja flanel, tiga gaya untuk seminggu',
+    excerpt: 'Dipakai terbuka di atas kaos, dikancing rapi, atau diikat di pinggang. Flanel adalah lapisan paling serbaguna di lemari.',
+    category: 'Styling',
+    date: '2026-04-02',
+    read: 3,
+    cover: '/looks/look3.webp',
+    body: [
+      'Flanel sering dianggap pakaian musim hujan, padahal bobotnya yang sedang membuatnya nyaman dipakai hampir sepanjang tahun di Yogyakarta.',
+      'Gaya pertama: biarkan terbuka di atas kaos heavyweight polos. Gulung lengan dua kali untuk kesan santai. Gaya kedua: kancingkan penuh dan masukkan sedikit ke celana untuk acara semi-formal.',
+      'Gaya ketiga: ikat di pinggang saat siang terlalu panas. Selain praktis, ini memberi aksen warna pada tampilan yang serba netral.',
+    ],
+    products: ['P04', 'P03'],
+  },
+  {
+    slug: 'di-balik-produksi-kecil',
+    title: 'Di balik produksi kecil: kenapa kami tidak membuat ribuan potong',
+    excerpt: 'Cerita dari studio di Yogyakarta tentang penjahit lokal, bahan pilihan, dan keputusan untuk tumbuh pelan-pelan.',
+    category: 'Studio',
+    date: '2026-03-15',
+    read: 5,
+    cover: '/looks/look2.webp',
+    body: [
+      'Setiap koleksi FRAYO diproduksi dalam jumlah kecil, biasanya tidak lebih dari 80 potong per warna. Keputusan ini bukan soal eksklusivitas, melainkan soal kontrol kualitas.',
+      'Kami bekerja dengan empat penjahit lokal yang sudah kami kenal sejak awal. Jumlah kecil memberi mereka waktu untuk memeriksa setiap jahitan dan memastikan ukuran konsisten.',
+      'Produksi kecil juga berarti lebih sedikit sisa stok. Bahan yang tersisa kami olah kembali menjadi tas dan aksesori, sehingga hampir tidak ada yang terbuang.',
+      'Kami percaya pakaian yang baik tidak perlu banyak, cukup tepat. Dan untuk itu, kami rela tumbuh pelan-pelan.',
+    ],
+    products: ['P12', 'P07'],
+  },
+]
+
 // Demo data so every buyer and admin screen has something to show on first load.
 export const DEMO_USER: User = { id: 'U1', name: 'Rani Pratiwi', email: 'demo@frayo.id', phone: '081298765432', password: 'demo123' }
 export const ADMIN = { username: 'admin', password: 'frayo123' }

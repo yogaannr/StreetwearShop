@@ -7,6 +7,7 @@ import { AdminLayout, AdminOrders, AdminProductForm, AdminProducts, AdminReturns
 import { AdminLogin, Login, Register } from './pages/Auth'
 import { Account, Cart, Checkout, OrderDetail, Orders, Payment } from './pages/Buyer'
 import { Catalog, ProductDetail } from './pages/Catalog'
+import { Blog, BlogPost } from './pages/Blog'
 import Home from './pages/Home'
 import { About, Sitemap } from './pages/Info'
 
@@ -52,6 +53,7 @@ function Routes() {
     case undefined: page = <Home />; break
     case 'katalog': page = <Catalog />; break
     case 'produk': page = <ProductDetail id={parts[1]} />; break
+    case 'blog': page = parts[1] ? <BlogPost slug={parts[1]} /> : <Blog />; break
     case 'tentang': page = <About />; break
     case 'sitemap': page = <Sitemap />; break
     case 'masuk': page = store.user ? <Guard allowed={false} to={query.get('next') || '/akun'}>{null}</Guard> : <Login />; break
